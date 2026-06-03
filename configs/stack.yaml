@@ -1,0 +1,60 @@
+# Canonical hyperparameters for the full fusion pipeline.
+# These are the weights and post-processing constants used by
+# scripts/phase2_full_variant.py and the run_pipeline.sh driver.
+#
+# Two operating modes:
+#   full        - full pipeline including Q3VL-Reranker and jv4 multi-vector
+#   apache_only - drop the Qwen-Research-licensed components (Q3VL-Reranker,
+#                 jv4 multi-vector); Apache/MIT-only stack
+
+mode: full
+
+t2:
+  base: stack_t2_jina100_fullsim.npy
+  weights:
+    base:           1.0
+    slot_parse:     0.20
+    qwen3_reranker: 20.0
+    f4its_dfn5b:    0.5
+    jv4mv:          0.5
+    f4its_llm2clip: 0.5
+    q3vl_embedding: 0.5
+  hubness:
+    method: nnn_count_based
+    K:      20
+    lam:    3.0
+  dsl:
+    type: asymmetric
+    T:    3.0
+
+t1:
+  bases:
+    - submissions/ens6way_dfn5b_t1.npy
+    - submissions/ens7way_jv4_t1.npy
+    - submissions/ens6way_multicap_STAGED_20260416_172731_t1.npy
+    - submissions/ens6way_tta_t1.npy
+    - submissions/ens5way_wopt_20260418_045050_t1.npy
+  qwen_prior:
+    source: qwen_ing_list_t1.json
+    weight: 0.20
+  hubness:
+    method: nnn_count_based
+    K:      20
+    lam:    0.3
+  decode:
+    method: adaptive_k_gap
+    k_min:  1
+    k_max:  6
+  fusion:
+    type:      borda
+    threshold: 3
+
+t2_borda:
+  variants:
+    - {K: 20, lam: 3.0, formula: count_based}
+    - {K: 20, lam: 2.0, formula: count_based}
+    - {K: 20, lam: 0.5, formula: paper_proper}
+  threshold: 2
+
+seed: 0
+deterministic_cudnn: true

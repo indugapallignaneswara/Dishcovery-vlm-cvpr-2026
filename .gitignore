@@ -1,0 +1,67 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual environments
+.venv/
+.venv_*/
+env/
+venv/
+
+# Large regenerable artifacts (similarity matrices, embeddings)
+*.npy
+*.npz
+
+# Model weights / checkpoints (fetched separately, never committed).
+# Root-anchored so they do not match the src/models/ source package.
+/checkpoints/
+/models/
+/data/models/
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.onnx
+
+# Dataset (downloaded separately, never committed). Root-anchored so it does
+# not match the src/data/ source package.
+/data/
+
+# HuggingFace cache
+.cache/
+huggingface/
+
+# Pipeline outputs and logs (root-anchored)
+/submissions/
+/logs/
+/outputs/
+/results/
+*.log
+
+# Generated VLM caption JSON (regenerable from scripts)
+*_captions.json
+qwen_ing_list_t1.json
+
+# Secrets — never commit
+.env
+*.secret
+tokens.txt
+*api*key*
+ghp_*
+hf_*
+
+# IDE / OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Jupyter
+.ipynb_checkpoints/

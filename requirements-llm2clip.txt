@@ -1,0 +1,19 @@
+# Separate environment (.venv_llm2clip) for the LLM2CLIP encoder only.
+# LLM2CLIP's model code path requires transformers 4.46.x (it breaks on >=4.52).
+#
+#   python3.10 -m venv .venv_llm2clip
+#   source .venv_llm2clip/bin/activate
+#   pip install -U pip wheel
+#   pip install -r requirements-llm2clip.txt
+#   deactivate
+#
+# Invoke the LLM2CLIP stages with this interpreter explicitly, e.g.
+#   .venv_llm2clip/bin/python scripts/llm2clip_encode.py --split test1
+
+transformers==4.46.3
+torch>=2.4.0
+sentence-transformers>=3.0
+accelerate>=0.34
+numpy>=1.26
+Pillow>=10.0
+tqdm

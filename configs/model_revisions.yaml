@@ -1,0 +1,80 @@
+# Pinned HuggingFace revision SHAs for every pretrained model used by the
+# inference pipeline. Resolved against huggingface.co.
+#
+# Pass `revision: <sha>` to `huggingface_hub.snapshot_download` (and to
+# `from_pretrained` where supported) to make sure the pipeline always picks
+# up exactly the weights we evaluated, even if the upstream repo is later
+# re-tagged or re-uploaded.
+#
+# Format:
+#   <repo_id>:
+#     revision: <40-char commit sha>
+#     license:  <human license name>
+#     usage:    <one-line description of what this model does in the pipeline>
+
+models:
+
+  google/siglip2-so400m-patch14-384:
+    revision: e8e487298228002f3d8a82e0cd5c8ea9c567f57f
+    license: Apache 2.0
+    usage: Dense image+text encoder; T1 + T2.
+
+  laion/CLIP-ViT-bigG-14-laion2B-39B-b160k:
+    revision: 743c27bd53dfe508a0ade0f50698f99b39d03bec
+    license: MIT
+    usage: Dense image+text encoder; T1 + T2.
+
+  apple/DFN5B-CLIP-ViT-H-14-378:
+    revision: 01b771ed0d1395ca5ffdd279897d665ebe00dfd2
+    license: Apple Sample Code License
+    usage: Dense image+text encoder; T1 + T2; F4-ITS bidirectional.
+
+  microsoft/LLM2CLIP-Openai-L-14-336:
+    revision: 92512331f393a003c3d98404677f991c188162c9
+    license: Apache 2.0
+    usage: LLM2CLIP vision tower (provides text projection head).
+
+  # The LLM2CLIP Llama-3-8B text encoder weights ("llm2clip_llama3_8b_cc"
+  # in our local data/models/) were originally hosted under a Microsoft
+  # repo that has since been retired from HuggingFace. The local snapshot
+  # used during development is what is bundled - SHA recorded in
+  # MANIFEST_SHA256.txt.
+
+  BAAI/bge-large-en-v1.5:
+    revision: d4aa6901d3a41ba39fb536a557fa166f842b0e09
+    license: MIT
+    usage: BGE ingredient-match text encoder; T1 retrieval lane.
+
+  Salesforce/blip-itm-large-coco:
+    revision: 19502f1e215844f7e48bd48473f86932486d3441
+    license: BSD-3-Clause
+    usage: Cross-encoder ITM scorer; produces T2 top-K candidate columns
+           for the Qwen3-VL-Reranker scatter step.
+
+  jinaai/jina-embeddings-v4:
+    revision: 853c867b65b749f3c3c72a06868140d842e04f06
+    license: Apache 2.0 (weights); multi-vector mode pulls Qwen Research
+             licensed code.
+    usage: Single-vector image+text encoder (T1 + T2) and ColPali-style
+           multi-vector MaxSim (T2).
+
+  Qwen/Qwen3-VL-Embedding-8B:
+    revision: 2c4565515e0f265c6511776e7193b22c0968ddc7
+    license: Apache 2.0
+    usage: Dense image+text embedding for T2.
+
+  Qwen/Qwen3-VL-Reranker-8B:
+    revision: b212dc8c91a8164aef1ea2de9c1a867611e75c04
+    license: Qwen Research License Agreement (research use)
+    usage: Cross-encoder rerank scoring on T2 top-K candidate pairs.
+
+  Qwen/Qwen3.5-4B:
+    revision: 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a
+    license: Apache 2.0 (per local model card)
+    usage: VLM that generates T1 ingredient lists and T2 dense captions.
+
+  OpenGVLab/InternVL2_5-8B-AWQ:
+    revision: 14e0a7932fa4d629e19209f7dd1d4003690e2b64
+    license: MIT
+    usage: AWQ-quantised VLM for 2-3 sentence dense T2 captions feeding
+           the slot-parse signal.

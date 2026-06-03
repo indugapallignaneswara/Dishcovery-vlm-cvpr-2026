@@ -1,0 +1,35 @@
+# Main environment (.venv) — used by most encoder, fusion and VLM scripts.
+# Two encoder families need pinned transformers versions and live in their
+# own virtualenvs; see requirements-llm2clip.txt and requirements-jina-v4.txt.
+
+# Core numerics
+numpy>=1.26
+pandas>=2.0
+pyarrow>=14.0
+
+# PyTorch + CUDA (install a build matching your CUDA toolkit)
+torch>=2.4.0
+torchvision
+
+# Vision-language models (most encoders work with transformers 5.6.x)
+transformers>=5.6.0
+sentence-transformers>=3.0
+accelerate>=0.34
+huggingface_hub>=1.0
+qwen-vl-utils>=0.0.10
+open_clip_torch>=2.30
+timm>=1.0
+einops
+
+# Image processing
+Pillow>=10.0
+
+# Quantization for large VLMs (Qwen3.5-4B 4-bit NF4)
+bitsandbytes
+
+# Optional: FlashAttention 2/3. The code falls back to SDPA if absent.
+# flash-attn
+
+# Misc
+tqdm
+PyYAML

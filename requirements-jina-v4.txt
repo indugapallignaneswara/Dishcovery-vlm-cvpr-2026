@@ -1,0 +1,23 @@
+# Separate environment (.venv_jv4) for Jina-Embeddings-v4 (single- and
+# multi-vector) only. transformers==4.55.0 is the verified working pin:
+# older 4.51.x lacks transformers.utils.auto_docstring, and >=5.x breaks the
+# qwen2_5_vl.py module shipped inside the model snapshot.
+#
+#   python3.10 -m venv .venv_jv4
+#   source .venv_jv4/bin/activate
+#   pip install -U pip wheel
+#   pip install -r requirements-jina-v4.txt
+#   deactivate
+#
+# Invoke the Jina-v4 stages with this interpreter explicitly, e.g.
+#   .venv_jv4/bin/python scripts/jina_v4_encode.py --split test1
+#   .venv_jv4/bin/python scripts/jv4_multivector_encode.py
+
+transformers==4.55.0
+torch>=2.4.0
+sentence-transformers>=3.0
+accelerate>=0.34
+peft
+numpy>=1.26
+Pillow>=10.0
+tqdm
